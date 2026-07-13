@@ -2,7 +2,7 @@
 
 Android SDK for the Intuit Connect 3-legged OAuth experience.
 
-> **Maven coordinates:** `com.intuit.android.intuitconnsdkandroidapplication:intuitconnsdkandroid:<version>`
+> **Maven coordinates:** `com.intuit.android:intuitconnsdkandroid:<version>`
 
 ## Requirements
 
@@ -12,39 +12,11 @@ Android SDK for the Intuit Connect 3-legged OAuth experience.
 
 ## Installation
 
-Artifacts are published to [GitHub Packages](https://github.com/intuit/intuitconnect-android/packages). The Intuit team provisions a GitHub Personal Access Token (PAT) with **`read:packages`** scope to external developers as part of onboarding.
+Artifacts are published to a Maven repository hosted on this repo's `gh-pages` branch.
 
-### 1. Set `GPR_TOKEN`
+### 1. Add the Maven repository
 
-Your Intuit contact will provide a PAT for resolving this dependency. Set it as `GPR_TOKEN` so Gradle can authenticate to GitHub Packages.
-
-**Current terminal session (macOS / Linux):**
-
-```bash
-export GPR_TOKEN="ghp_your_token_here"
-```
-
-Verify it is set:
-
-```bash
-echo "$GPR_TOKEN"
-```
-
-**Persist across sessions** — add the export to your shell profile, then reload it:
-
-```bash
-# zsh (default on macOS)
-echo 'export GPR_TOKEN="ghp_your_token_here"' >> ~/.zshrc
-source ~/.zshrc
-
-# bash
-echo 'export GPR_TOKEN="ghp_your_token_here"' >> ~/.bashrc
-source ~/.bashrc
-```
-
-### 2. Configure the Maven repository
-
-In your project's `settings.gradle.kts` (or root `build.gradle` if you use the older repository DSL), add the GitHub Packages repository:
+In your project's `settings.gradle.kts` (or root `build.gradle` if you use the older repository DSL):
 
 ```kotlin
 dependencyResolutionManagement {
@@ -52,13 +24,7 @@ dependencyResolutionManagement {
         google()
         mavenCentral()
         maven {
-            url = uri("https://maven.pkg.github.com/intuit/intuitconnect-android")
-            credentials {
-                // GitHub Packages requires a non-empty username; the value is not validated.
-                username = "token"
-                password = System.getenv("GPR_TOKEN")
-                    ?: providers.gradleProperty("gpr.token").orNull
-            }
+            url = uri("https://raw.githubusercontent.com/intuit/intuitconnect-android/gh-pages/repo")
         }
     }
 }
@@ -72,23 +38,19 @@ dependencyResolutionManagement {
         google()
         mavenCentral()
         maven {
-            url = uri("https://maven.pkg.github.com/intuit/intuitconnect-android")
-            credentials {
-                username = "token"
-                password = System.getenv("GPR_TOKEN") ?: providers.gradleProperty("gpr.token").orNull
-            }
+            url 'https://raw.githubusercontent.com/intuit/intuitconnect-android/gh-pages/repo'
         }
     }
 }
 ```
 
-### 3. Add the dependency
+### 2. Add the dependency
 
 In your **app module's** `build.gradle.kts`:
 
 ```kotlin
 dependencies {
-    implementation("com.intuit.android.intuitconnsdkandroidapplication:intuitconnsdkandroid:0.0.7")
+    implementation("com.intuit.android:intuitconnsdkandroid:1.0.0")
 }
 ```
 
@@ -96,8 +58,8 @@ dependencies {
 
 ```groovy
 dependencies {
-    implementation 'com.intuit.android.intuitconnsdkandroidapplication:intuitconnsdkandroid:0.0.7'
+    implementation 'com.intuit.android:intuitconnsdkandroid:1.0.0'
 }
 ```
 
-Replace `0.0.7` with the [latest release version](https://github.com/intuit/intuitconnect-android/packages).
+Replace `1.0.0` with the latest version published under [`repo/com/intuit/android/intuitconnsdkandroid`](https://github.com/intuit/intuitconnect-android/tree/gh-pages/repo/com/intuit/android/intuitconnsdkandroid) on the `gh-pages` branch.
