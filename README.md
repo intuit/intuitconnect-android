@@ -2,7 +2,7 @@
 
 Android SDK for the Intuit Connect 3-legged OAuth experience.
 
-> **Maven coordinates:** `com.intuit.android:intuitconnsdkandroid:<version>`
+> **Maven coordinates:** `com.intuit.android.intuitconnsdkandroidapplication:intuitconnsdkandroid:<version>`
 
 ## Requirements
 
@@ -24,7 +24,7 @@ dependencyResolutionManagement {
         google()
         mavenCentral()
         maven {
-            url = uri("https://raw.githubusercontent.com/intuit/intuitconnect-android/gh-pages/repo")
+            url = uri("https://intuit.github.io/intuitconnect-android/")
         }
     }
 }
@@ -38,7 +38,7 @@ dependencyResolutionManagement {
         google()
         mavenCentral()
         maven {
-            url 'https://raw.githubusercontent.com/intuit/intuitconnect-android/gh-pages/repo'
+            url 'https://intuit.github.io/intuitconnect-android/'
         }
     }
 }
@@ -50,7 +50,7 @@ In your **app module's** `build.gradle.kts`:
 
 ```kotlin
 dependencies {
-    implementation("com.intuit.android:intuitconnsdkandroid:1.0.0")
+    implementation("com.intuit.android.intuitconnsdkandroidapplication:intuitconnsdkandroid:1.0.0")
 }
 ```
 
@@ -58,8 +58,8 @@ dependencies {
 
 ```groovy
 dependencies {
-    implementation 'com.intuit.android:intuitconnsdkandroid:1.0.0'
+    implementation 'com.intuit.android.intuitconnsdkandroidapplication:intuitconnsdkandroid:1.0.0'
 }
 ```
 
-Replace `1.0.0` with the latest version published under [`repo/com/intuit/android/intuitconnsdkandroid`](https://github.com/intuit/intuitconnect-android/tree/gh-pages/repo/com/intuit/android/intuitconnsdkandroid) on the `gh-pages` branch.
+Replace `1.0.0` with the latest version published under [`com/intuit/android/intuitconnsdkandroidapplication/intuitconnsdkandroid`](https://github.com/intuit/intuitconnect-android/tree/gh-pages/com/intuit/android/intuitconnsdkandroidapplication/intuitconnsdkandroid) on the `gh-pages` branch.
